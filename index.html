@@ -3,69 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна робота №4 — JS | ІО-41 Смик Михайло</title>
+    <title>Лабораторні роботи №4–5 — JS | ІО-41 Смик Михайло</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="page-header">
     <div class="container">
-        <p class="subtitle">ФІОТ • Група ІО-41 • Смик Михайло (Варіант 8)</p>
-        <h1>Лабораторна робота №4: Основи JavaScript у HTML-документі</h1>
-        <p class="hint">Відкрийте інструменти розробника (<strong>F12 &rarr; Console</strong>), щоб переглянути результати виконання скриптів.</p>
+        <p class="subtitle">ФІОТ • Група ІО-41 • Смик Михайло (Варіант №8)</p>
+        <h1>Лабораторна робота №5: Об'єкти, Callback, Стрілочні функції, Перебираючі методи</h1>
+        <p class="hint">Відкрийте інструменти розробника (<strong>F12 &rarr; Console</strong>), щоб переглянути результати виконання завдань з файлу <code>js/lesson-5.js</code>.</p>
     </div>
 </header>
 
 <main class="container main-grid">
-    <!-- Блок запуску інтерактивних завдань №1–№8 -->
+    <!-- Блок інтерактивних завдань ЛР №5 (Варіант 8) -->
     <section class="card">
-        <h2>Практичні завдання №1–№8 (Console, prompt, alert)</h2>
-        <p>Завдання №4, №5, №6 та №8 виконуються автоматично при завантаженні сторінки. Інтерактивні завдання з <code>prompt()</code> та <code>alert()</code> можна запускати кнопками нижче:</p>
+        <h2>ЛР №5 (Варіант №8): Інтерактивні елементи</h2>
+        <p>Усі завдання підтем <strong>1.1–1.8</strong> виконуються у файлі <code>js/lesson-5.js</code> та виводяться у <strong>Console</strong>.</p>
 
         <div class="btn-group">
-            <button type="button" class="btn" id="btnTask1">Запустити Завдання №1 (Чверть години)</button>
-            <button type="button" class="btn" id="btnTask2">Запустити Завдання №2 (День тижня, switch)</button>
-            <button type="button" class="btn" id="btnTask3">Запустити Завдання №3 (Авторизація User1–3)</button>
-            <button type="button" class="btn" id="btnTask7">Запустити Завдання №7 (Варіант 8: Масиви + Бульбашка)</button>
-            <button type="button" class="btn btn-secondary" id="btnTask8">Повторити Завдання №8 (2D масив)</button>
+            <!-- Кнопка для підтеми 1.7 (Стрілочні функції як колбеки — Завдання 5) -->
+            <button type="button" class="btn" id="l5ClickBtn">Натисни мене (1.7 Завдання 5: addEventListener)</button>
+            <!-- Кнопка для підтеми 1.7 (Стрілочні функції як колбеки — Завдання 8) -->
+            <button type="button" class="btn btn-secondary" id="l5IntervalBtn">Запустити таймер на 5 сек (1.7 Завдання 8: setInterval)</button>
         </div>
+
+        <p id="l5ClickOutput" style="margin-top: 14px; color: #38bdf8; font-weight: 600;">Очікування натискання кнопки...</p>
     </section>
 
-    <!-- Завдання №9 (Варіант 8 — Будильник) -->
-    <section class="card alarm-card">
-        <h2>Завдання №9 (Варіант 8): Програма-будильник</h2>
-
-        <div class="clock-display" id="liveClock">00:00:00</div>
-        <p class="clock-date" id="liveDate">Завантаження дати...</p>
-
-        <div class="alarm-controls">
-            <div class="field">
-                <label for="alarmDate">Дата спрацьовування:</label>
-                <input type="date" id="alarmDate">
-            </div>
-            <div class="field">
-                <label for="alarmTime">Час спрацьовування:</label>
-                <input type="time" id="alarmTime" step="1">
-            </div>
-            <div class="field">
-                <label for="alarmLabel">Підпис нагадування:</label>
-                <input type="text" id="alarmLabel" value="Час виконувати лабораторну роботу!" placeholder="Введіть повідомлення...">
-            </div>
-        </div>
-
-        <div class="alarm-actions">
-            <button type="button" class="btn btn-success" id="toggleAlarmBtn">Увімкнути будильник</button>
-            <span class="alarm-status" id="alarmStatus">Статус: Вимкнено</span>
-        </div>
-
-        <div class="alarm-alert-box" id="alarmAlertBox" hidden>
-            <strong>БУДИЛЬНИК СПРАЦЮВАВ!</strong>
-            <p id="alarmAlertText"></p>
-            <button type="button" class="btn btn-danger" id="dismissAlarmBtn">Зупинити сигнал</button>
+    <!-- Блок ЛР №4 (збережено для цілісності репозиторію) -->
+    <section class="card">
+        <h2>ЛР №4 (Варіант №8): Швидкий доступ</h2>
+        <p>Попередні скрипти ЛР №4 збережено у <code>js/lesson-4.js</code>.</p>
+        <div class="btn-group">
+            <button type="button" class="btn btn-secondary" id="btnTask1">ЛР №4 — Завдання №1 (Чверть години)</button>
+            <button type="button" class="btn btn-secondary" id="btnTask2">ЛР №4 — Завдання №2 (День тижня)</button>
+            <button type="button" class="btn btn-secondary" id="btnTask3">ЛР №4 — Завдання №3 (User1–3)</button>
+            <button type="button" class="btn btn-secondary" id="btnTask7">ЛР №4 — Завдання №7 (Бульбашка)</button>
         </div>
     </section>
 </main>
 
 <script src="js/lesson-4.js"></script>
+<script src="js/lesson-5.js"></script>
 </body>
 </html>
