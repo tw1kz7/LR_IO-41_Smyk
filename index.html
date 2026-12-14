@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 — JS | ІО-41 Смик Михайло</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+    <div class="container">
+        <p class="subtitle">ФІОТ • Група ІО-41 • Смик Михайло (Варіант 8)</p>
+        <h1>Лабораторна робота №4: Основи JavaScript у HTML-документі</h1>
+        <p class="hint">Відкрийте інструменти розробника (<strong>F12 &rarr; Console</strong>), щоб переглянути результати виконання скриптів.</p>
+    </div>
+</header>
+
+<main class="container main-grid">
+    <!-- Блок запуску інтерактивних завдань №1–№8 -->
+    <section class="card">
+        <h2>Практичні завдання №1–№8 (Console, prompt, alert)</h2>
+        <p>Завдання №4, №5, №6 та №8 виконуються автоматично при завантаженні сторінки. Інтерактивні завдання з <code>prompt()</code> та <code>alert()</code> можна запускати кнопками нижче:</p>
+
+        <div class="btn-group">
+            <button type="button" class="btn" id="btnTask1">Запустити Завдання №1 (Чверть години)</button>
+            <button type="button" class="btn" id="btnTask2">Запустити Завдання №2 (День тижня, switch)</button>
+            <button type="button" class="btn" id="btnTask3">Запустити Завдання №3 (Авторизація User1–3)</button>
+            <button type="button" class="btn" id="btnTask7">Запустити Завдання №7 (Варіант 8: Масиви + Бульбашка)</button>
+            <button type="button" class="btn btn-secondary" id="btnTask8">Повторити Завдання №8 (2D масив)</button>
+        </div>
+    </section>
+
+    <!-- Завдання №9 (Варіант 8 — Будильник) -->
+    <section class="card alarm-card">
+        <h2>Завдання №9 (Варіант 8): Програма-будильник</h2>
+
+        <div class="clock-display" id="liveClock">00:00:00</div>
+        <p class="clock-date" id="liveDate">Завантаження дати...</p>
+
+        <div class="alarm-controls">
+            <div class="field">
+                <label for="alarmDate">Дата спрацьовування:</label>
+                <input type="date" id="alarmDate">
+            </div>
+            <div class="field">
+                <label for="alarmTime">Час спрацьовування:</label>
+                <input type="time" id="alarmTime" step="1">
+            </div>
+            <div class="field">
+                <label for="alarmLabel">Підпис нагадування:</label>
+                <input type="text" id="alarmLabel" value="Час виконувати лабораторну роботу!" placeholder="Введіть повідомлення...">
+            </div>
+        </div>
+
+        <div class="alarm-actions">
+            <button type="button" class="btn btn-success" id="toggleAlarmBtn">Увімкнути будильник</button>
+            <span class="alarm-status" id="alarmStatus">Статус: Вимкнено</span>
+        </div>
+
+        <div class="alarm-alert-box" id="alarmAlertBox" hidden>
+            <strong>БУДИЛЬНИК СПРАЦЮВАВ!</strong>
+            <p id="alarmAlertText"></p>
+            <button type="button" class="btn btn-danger" id="dismissAlarmBtn">Зупинити сигнал</button>
+        </div>
+    </section>
+</main>
+
+<script src="js/lesson-4.js"></script>
+</body>
+</html>
