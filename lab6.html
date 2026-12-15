@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №6 — DOM, Події, Делегування | ІО-41 Смик Михайло</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab6-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+            padding-bottom: 48px;
+        }
+        .task-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .task-input {
+            padding: 9px 12px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+        .btn-inline {
+            display: inline-block;
+            width: auto;
+            text-align: center;
+        }
+        #sizeBox {
+            width: 100px;
+            height: 100px;
+            background-color: #22c55e;
+            border: 2px solid #ffffff;
+            border-radius: 6px;
+            margin: 14px 0;
+            transition: width 0.2s ease, height 0.2s ease;
+        }
+        #doubleList, #categories {
+            margin-left: 20px;
+            margin-bottom: 14px;
+            color: #e2e8f0;
+        }
+        #categories h2 {
+            font-size: 1.05rem;
+            border: none;
+            margin: 8px 0 4px;
+            padding: 0;
+            color: #38bdf8;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .login-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+        .login-form input {
+            padding: 9px 12px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #ffffff;
+        }
+        #boxes {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="page-header">
+    <div class="container">
+        <p class="subtitle">ФІОТ • Група ІО-41 • Смик Михайло (Парний номер у списку: №18)</p>
+        <h1>Лабораторна робота №6: DOM, Події, Об'єкт події, Делегування подій</h1>
+        <p class="hint">
+            Виконано варіанти для парних номерів: <strong>№2, 4, 6, 7, 8, 9, 10</strong>.
+            <a href="index.html" style="color: #38bdf8; margin-left: 10px;">&larr; Повернутися до ЛР №4–5</a>
+        </p>
+    </div>
+</header>
+
+<main class="container lab6-grid">
+
+    <!-- ЗАВДАННЯ 2 (Парні номери) -->
+    <section class="card">
+        <h2>ЗАВДАННЯ 2</h2>
+        <p>Обмін вмістом між двома полями введення при натисканні кнопки <strong>SWAP ME</strong>:</p>
+        <div class="task-row">
+            <button type="button" class="btn btn-inline" id="swapBtn">SWAP ME</button>
+            <input type="text" class="task-input" id="swapInput1" value="!!!" aria-label="Перше поле">
+            <input type="text" class="task-input" id="swapInput2" value="???" aria-label="Друге поле">
+        </div>
+    </section>
+
+    <!-- ЗАВДАННЯ 4 (Парні номери) -->
+    <section class="card">
+        <h2>ЗАВДАННЯ 4</h2>
+        <p>Зміна розміру квадрата на <strong>15px</strong> кнопками «Зменшити» та «Збільшити»:</p>
+        <div id="sizeBox"></div>
+        <div class="task-row">
+            <button type="button" class="btn btn-inline btn-secondary" id="decreaseBtn">Зменшити</button>
+            <button type="button" class="btn btn-inline" id="increaseBtn">Збільшити</button>
+        </div>
+    </section>
+
+    <!-- ЗАВДАННЯ 6 (Парні номери) -->
+    <section class="card">
+        <h2>ЗАВДАННЯ 6</h2>
+        <p>Збільшення значення кожного елемента списку у 2 рази при натисканні <strong>Подвоїти</strong>:</p>
+        <ul id="doubleList">
+            <li>1</li>
+            <li>4</li>
+            <li>8</li>
+            <li>16</li>
+            <li>20</li>
+            <li>30</li>
+        </ul>
+        <button type="button" class="btn btn-inline" id="doubleBtn">Подвоїти</button>
+    </section>
+
+    <!-- ЗАВДАННЯ 7 (Усі студенти) -->
+    <section class="card">
+        <h2>ЗАВДАННЯ 7</h2>
+        <p>Підрахунок категорій та вкладених елементів у <code>ul#categories</code> (результат у <strong>Console</strong>):</p>
+        <ul id="categories">
+            <li class="item">
+                <h2>Animals</h2>
+                <ul>
+                    <li>Cat</li>
+                    <li>Hamster</li>
+                    <li>Horse</li>
+                    <li>Parrot</li>
+                </ul>
+            </li>
+            <li class="item">
+                <h2>Products</h2>
+                <ul>
+                    <li>Bread</li>
+                    <li>Prasley</li>
+                    <li>Cheese</li>
+                </ul>
+            </li>
+            <li class="item">
+                <h2>Technologies</h2>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>React</li>
+                    <li>Node.js</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ЗАВДАННЯ 8 (Усі студенти) -->
+    <section class="card">
+        <h2>ЗАВДАННЯ 8</h2>
+        <p>Керування формою <code>form.login-form</code> із JS-перевіркою заповнення полів:</p>
+        <form class="login-form">
+            <label>
+                Email
+                <input type="email" name="email" placeholder="user@example.com">
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" placeholder="Введіть пароль">
+            </label>
+            <button type="submit" class="btn btn-inline">Log in</button>
+        </form>
+    </section>
+
+    <!-- ЗАВДАННЯ 9 (Усі студенти) -->
+    <section class="card">
+        <h2>ЗАВДАННЯ 9</h2>
+        <p>Зміна кольору фону <code>&lt;body&gt;</code> через інлайн-стиль:</p>
+        <div class="widget">
+            <p>Background color: <span class="color">-</span></p>
+            <button type="button" class="btn btn-inline change-color">Change color</button>
+        </div>
+    </section>
+
+    <!-- ЗАВДАННЯ 10 (Усі студенти) -->
+    <section class="card" style="grid-column: 1 / -1;">
+        <h2>ЗАВДАННЯ 10</h2>
+        <p>Динамічне створення (<code>Create</code>) та очищення (<code>Destroy</code>) колекції різнокольорових блоків (1–100):</p>
+        <div id="controls" class="task-row">
+            <input type="number" class="task-input" min="1" max="100" step="1" placeholder="1–100">
+            <button type="button" class="btn btn-inline btn-success" data-create>Create</button>
+            <button type="button" class="btn btn-inline btn-danger" data-destroy>Destroy</button>
+        </div>
+        <div id="boxes"></div>
+    </section>
+
+</main>
+
+<script src="js/lesson-6.js"></script>
+</body>
+</html>
